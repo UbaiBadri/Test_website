@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFM Naturals — Landing Page Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     BFM NATURALS — BRAND COLOR SYSTEM
+     #78C752  Light Green (Accent / Energy)
+     #26512C  Deep Green  (Primary / Authority)
+     #FFFFFF  White       (Purity / Space)
+     #121412  Near-Black  (Structure / Trust)
+  ============================================= */
+  :root {
+    --gl: #78C752;
+    --gd: #26512C;
+    --blk: #121412;
+    --wht: #FFFFFF;
+    --gl-10: rgba(120,199,82,0.10);
+    --gl-20: rgba(120,199,82,0.20);
+    --gl-40: rgba(120,199,82,0.40);
+    --gd-10: rgba(38,81,44,0.10);
+    --gd-20: rgba(38,81,44,0.20);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: #F7F9F7;
+    color: var(--blk);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== UTILITY ===== */
+  .page-wrapper { max-width: 1280px; margin: 0 auto; }
+  .section { padding: 80px 60px; }
+  .section-sm { padding: 48px 60px; }
+  .label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gl); margin-bottom: 12px;
+    display: block;
+  }
+  .h-display {
+    font-family: var(--font-display);
+    font-size: 52px; line-height: 1.1; color: var(--wht);
+    margin-bottom: 20px;
+  }
+  .h-section {
+    font-family: var(--font-display);
+    font-size: 36px; line-height: 1.2; color: var(--blk);
+    margin-bottom: 12px;
+  }
+  .h-card {
+    font-size: 18px; font-weight: 500; color: var(--blk);
+    margin-bottom: 8px;
+  }
+  .body-lg { font-size: 16px; line-height: 1.7; color: #4a4a4a; }
+  .body-sm { font-size: 14px; line-height: 1.6; color: #666; }
+  .row { display: flex; gap: 24px; align-items: stretch; }
+  .col { flex: 1; min-width: 0; }
+  .col-2 { flex: 2; min-width: 0; }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gl); color: var(--blk);
+    font-size: 14px; font-weight: 500;
+    padding: 14px 28px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--wht);
+    font-size: 14px; font-weight: 500;
+    padding: 13px 28px; border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(120,199,82,0.5); cursor: pointer;
+    text-decoration: none;
+  }
+  .btn-dark {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gd); color: var(--wht);
+    font-size: 14px; font-weight: 500;
+    padding: 14px 28px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-decoration: none;
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--gd);
+    font-size: 13px; font-weight: 500;
+    padding: 10px 20px; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--gd); cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* ===== BADGES / PILLS ===== */
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 500;
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .badge-gl { background: var(--gl-20); color: var(--gd); border: 1px solid var(--gl-40); }
+  .badge-gd { background: var(--gd); color: var(--gl); }
+  .badge-wht { background: rgba(255,255,255,0.15); color: var(--wht); border: 1px solid rgba(255,255,255,0.3); }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--wht); border-radius: var(--radius-md);
+    border: 1px solid rgba(120,199,82,0.2); padding: 28px;
+  }
+  .card-gl {
+    background: var(--gl-10); border-radius: var(--radius-md);
+    border: 1px solid var(--gl-40); padding: 28px;
+  }
+  .card-gd {
+    background: var(--gd); border-radius: var(--radius-md);
+    padding: 28px;
+  }
+  .card-blk {
+    background: var(--blk); border-radius: var(--radius-md);
+    padding: 28px;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider { border: none; border-top: 1px solid rgba(120,199,82,0.2); margin: 0; }
+
+  /* ========================================
+     NAVBAR
+  ======================================== */
+  #navbar {
+    background: var(--blk);
+    padding: 0 60px;
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(120,199,82,0.15);
+  }
+  #navbar .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center;
+    height: 72px; gap: 40px;
+  }
+  #navbar .logo {
+    display: flex; align-items: center; gap: 12px;
+  }
+  #navbar .logo-mark {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--gd); border: 1.5px solid var(--gl);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #navbar .logo-inner {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gl);
+  }
+  #navbar .logo-text { display: flex; flex-direction: column; }
+  #navbar .logo-name { font-size: 15px; font-weight: 500; color: var(--wht); }
+  #navbar .logo-tag { font-size: 10px; color: var(--gl); letter-spacing: 0.1em; }
+  #navbar nav { display: flex; gap: 32px; margin-left: auto; }
+  #navbar nav a {
+    font-size: 14px; color: rgba(255,255,255,0.65);
+    text-decoration: none; font-weight: 400;
+  }
+  #navbar nav a:hover { color: var(--gl); }
+  #navbar .nav-cta { display: flex; gap: 10px; }
+
+  /* ========================================
+     HERO
+  ======================================== */
+  #hero {
+    background: var(--gd);
+    padding: 100px 60px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(120,199,82,0.03) 60px,
+      rgba(120,199,82,0.03) 61px
+    );
+    pointer-events: none;
+  }
+  #hero .hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; gap: 60px; align-items: flex-end;
+    position: relative; z-index: 1;
+  }
+  #hero .hero-left { flex: 1.2; padding-bottom: 80px; }
+  #hero .hero-right { flex: 0.8; display: flex; flex-direction: column; align-items: center; }
+  #hero .hero-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 24px;
+  }
+  #hero .eyebrow-line { width: 32px; height: 1.5px; background: var(--gl); }
+  #hero .eyebrow-text { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; color: var(--gl); }
+  #hero .hero-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+  #hero .hero-pill {
+    font-size: 12px; color: var(--gl);
+    border: 1px solid rgba(120,199,82,0.35);
+    border-radius: 999px; padding: 6px 14px;
+    background: rgba(120,199,82,0.08);
+  }
+  #hero .hero-cta { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+  #hero .product-visual {
+    width: 260px;
+    background: rgba(120,199,82,0.08);
+    border: 1px solid rgba(120,199,82,0.25);
+    border-radius: 20px 20px 0 0;
+    padding: 32px 24px 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  #hero .pack-icon {
+    width: 100px; height: 140px;
+    background: rgba(120,199,82,0.15);
+    border: 1.5px solid rgba(120,199,82,0.4);
+    border-radius: 12px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+  }
+  #hero .pack-circle {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--gl); opacity: 0.7;
+  }
+  #hero .pack-label { font-size: 11px; color: var(--gl); font-weight: 500; text-align: center; }
+  #hero .pack-tag { font-size: 10px; color: rgba(120,199,82,0.6); }
+
+  /* ========================================
+     TRUST BAR
+  ======================================== */
+  #trust-bar {
+    background: var(--blk);
+    padding: 0 60px;
+    border-bottom: 1px solid rgba(120,199,82,0.15);
+  }
+  #trust-bar .trust-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center;
+    height: 80px; gap: 0;
+  }
+  #trust-bar .trust-item {
+    flex: 1; display: flex; align-items: center;
+    justify-content: center; gap: 12px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(120,199,82,0.15);
+  }
+  #trust-bar .trust-item:last-child { border-right: none; }
+  #trust-bar .trust-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gl); flex-shrink: 0; }
+  #trust-bar .trust-text { font-size: 13px; font-weight: 500; color: var(--wht); }
+  #trust-bar .trust-sub { font-size: 11px; color: rgba(120,199,82,0.6); margin-top: 2px; }
+
+  /* ========================================
+     PROBLEM / SOLUTION
+  ======================================== */
+  #problem-solution { background: #F7F9F7; }
+  #problem-solution .ps-inner { max-width: 1280px; margin: 0 auto; }
+  #problem-solution .ps-header { text-align: center; max-width: 560px; margin: 0 auto 56px; }
+  #problem-solution .ps-grid { display: flex; gap: 24px; }
+  #problem-solution .ps-card { flex: 1; }
+  .problem-card {
+    border: 1px solid rgba(163,45,45,0.2);
+    background: rgba(163,45,45,0.04);
+    border-radius: var(--radius-md); padding: 32px;
+  }
+  .solution-card {
+    border: 1px solid rgba(120,199,82,0.4);
+    background: var(--gl-10);
+    border-radius: var(--radius-md); padding: 32px;
+  }
+  .ps-icon-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .ps-icon {
+    width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+  }
+  .ps-icon-problem { background: rgba(163,45,45,0.1); color: #A32D2D; }
+  .ps-icon-solution { background: var(--gl-20); color: var(--gd); }
+  .ps-label-problem { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; color: #A32D2D; margin-bottom: 8px; display: block; }
+  .ps-label-solution { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; color: var(--gd); margin-bottom: 8px; display: block; }
+
+  /* ========================================
+     PRODUCT GALLERY
+  ======================================== */
+  #product-gallery { background: var(--wht); }
+  #product-gallery .pg-inner { max-width: 1280px; margin: 0 auto; }
+  #product-gallery .pg-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 40px;
+  }
+  #product-gallery .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 40px; }
+  #product-gallery .chip {
+    font-size: 12px; font-weight: 500;
+    padding: 8px 18px; border-radius: 999px;
+    border: 1.5px solid rgba(120,199,82,0.3);
+    color: #555; cursor: pointer; background: transparent;
+  }
+  #product-gallery .chip-active {
+    background: var(--gd); color: var(--gl);
+    border-color: var(--gd);
+  }
+
+  /* FEATURED CARD */
+  #featured-product {
+    border: 1.5px solid rgba(120,199,82,0.35);
+    border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--wht); margin-bottom: 32px;
+  }
+  #featured-product .fp-badge {
+    background: var(--gd); padding: 10px 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  #featured-product .fp-badge-text {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em; color: var(--gl);
+  }
+  #featured-product .fp-body { display: flex; gap: 48px; padding: 40px; }
+  #featured-product .fp-visuals { flex: 0 0 280px; display: flex; flex-direction: column; gap: 16px; }
+  #featured-product .fp-main-img {
+    background: var(--gd); border-radius: var(--radius-md);
+    padding: 40px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+  }
+  #featured-product .fp-pack {
+    width: 100px; height: 140px; background: rgba(120,199,82,0.2);
+    border: 1.5px solid var(--gl); border-radius: 10px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  #featured-product .fp-pack-circle {
+    width: 48px; height: 48px; border-radius: 50%; background: var(--gl);
+  }
+  #featured-product .fp-pack-label { font-size: 10px; color: var(--gl); font-weight: 500; text-align: center; }
+  #featured-product .fp-thumbs { display: flex; gap: 10px; }
+  #featured-product .fp-thumb {
+    flex: 1; height: 52px; border-radius: 8px;
+    border: 1px solid rgba(120,199,82,0.25);
+    background: var(--gl-10);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; color: var(--gd);
+  }
+  #featured-product .fp-info { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+  #featured-product .fp-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  #featured-product .fp-tag {
+    font-size: 11px; background: var(--gl-10);
+    border: 1px solid var(--gl-40); color: var(--gd);
+    border-radius: 6px; padding: 5px 12px; font-weight: 500;
+  }
+  .nutrition-panel {
+    border: 1px solid rgba(120,199,82,0.25);
+    border-radius: var(--radius-sm); overflow: hidden;
+  }
+  .nutrition-panel .np-header {
+    background: var(--gd); padding: 12px 16px;
+    font-size: 12px; font-weight: 500; color: var(--gl);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nutrition-panel .np-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px; border-bottom: 1px solid rgba(120,199,82,0.12);
+    font-size: 13px;
+  }
+  .nutrition-panel .np-row:last-child { border-bottom: none; }
+  .nutrition-panel .np-label { color: #666; }
+  .nutrition-panel .np-val { font-weight: 500; color: var(--blk); }
+  .fp-cta-row { display: flex; gap: 12px; }
+  .fp-meta { font-size: 12px; color: #999; border-top: 1px solid rgba(120,199,82,0.15); padding-top: 16px; }
+  .fp-meta span { color: var(--gd); font-weight: 500; }
+
+  /* PRODUCT GRID */
+  .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pc {
+    border: 1px solid rgba(120,199,82,0.2);
+    border-radius: var(--radius-md); overflow: hidden;
+    background: var(--wht);
+  }
+  .pc-coming { opacity: 0.6; border-style: dashed; }
+  .pc-img {
+    background: var(--gl-10); padding: 32px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    border-bottom: 1px solid rgba(120,199,82,0.15);
+    min-height: 160px;
+  }
+  .pc-img-dark { background: var(--gd); }
+  .pc-icon-block {
+    width: 56px; height: 72px; border-radius: 8px;
+    background: var(--gd); display: flex;
+    flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .pc-icon-circle { width: 28px; height: 28px; border-radius: 50%; background: var(--gl); }
+  .pc-icon-coming {
+    width: 56px; height: 72px; border-radius: 8px;
+    background: rgba(38,81,44,0.12);
+    border: 1.5px dashed rgba(38,81,44,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 300; color: var(--gd);
+  }
+  .pc-body { padding: 20px; }
+  .pc-cat { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; color: var(--gl); margin-bottom: 6px; display: block; }
+  .pc-cat-coming { color: var(--gd); }
+  .pc-name { font-size: 15px; font-weight: 500; color: var(--blk); margin-bottom: 4px; }
+  .pc-desc { font-size: 13px; color: #777; margin-bottom: 16px; }
+  .pc-action { width: 100%; }
+
+  /* ========================================
+     HOW TO USE
+  ======================================== */
+  #how-to-use { background: var(--gd); }
+  #how-to-use .htu-inner { max-width: 1280px; margin: 0 auto; }
+  #how-to-use .htu-header { text-align: center; max-width: 500px; margin: 0 auto 56px; }
+  #how-to-use .htu-header .h-section { color: var(--wht); }
+  #how-to-use .htu-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .htu-card {
+    background: rgba(120,199,82,0.1);
+    border: 1px solid rgba(120,199,82,0.25);
+    border-radius: var(--radius-md); padding: 28px; text-align: center;
+  }
+  .htu-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--gl); color: var(--blk);
+    font-size: 18px; font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .htu-title { font-size: 15px; font-weight: 500; color: var(--wht); margin-bottom: 8px; }
+  .htu-desc { font-size: 13px; color: rgba(120,199,82,0.7); line-height: 1.5; }
+
+  /* ========================================
+     ABOUT US
+  ======================================== */
+  #about { background: #F7F9F7; }
+  #about .about-inner { max-width: 1280px; margin: 0 auto; }
+  #about .about-hero { display: flex; gap: 60px; align-items: center; margin-bottom: 64px; }
+  #about .about-visual {
+    flex: 0 0 360px; height: 320px;
+    background: var(--gd); border-radius: var(--radius-lg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 20px;
+  }
+  #about .logo-large {
+    width: 100px; height: 100px; border-radius: 24px;
+    background: rgba(120,199,82,0.15); border: 2px solid var(--gl);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #about .logo-large-inner {
+    width: 60px; height: 60px; border-radius: 50%; background: var(--gl);
+    display: flex; align-items: flex-end; justify-content: center; overflow: hidden;
+  }
+  #about .logo-stem { width: 30px; height: 24px; background: var(--gd); border-radius: 3px 3px 0 0; }
+  #about .about-stats { display: flex; gap: 32px; }
+  #about .about-stat { text-align: center; }
+  #about .stat-num { font-size: 28px; font-weight: 500; color: var(--wht); }
+  #about .stat-label { font-size: 11px; color: var(--gl); margin-top: 4px; }
+  #about .about-content { flex: 1; }
+
+  /* DUAL BRAND */
+  .dual-brand { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 48px 0; }
+  .brand-card {
+    border-radius: var(--radius-md); padding: 28px;
+    border: 1.5px solid;
+  }
+  .brand-card-bfm { border-color: var(--gd); background: var(--gd); }
+  .brand-card-hn { border-color: rgba(120,199,82,0.4); background: var(--gl-10); }
+  .brand-logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .brand-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+  }
+  .brand-icon-bfm { background: rgba(120,199,82,0.2); color: var(--gl); border: 1px solid var(--gl); }
+  .brand-icon-hn { background: var(--gd); color: var(--gl); border: 1px solid var(--gd); }
+  .brand-name-bfm { font-size: 15px; font-weight: 500; color: var(--wht); }
+  .brand-role-bfm { font-size: 11px; color: var(--gl); }
+  .brand-name-hn { font-size: 15px; font-weight: 500; color: var(--gd); }
+  .brand-role-hn { font-size: 11px; color: var(--gl); }
+
+  /* VALUES */
+  .values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 48px; }
+  .value-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 24px;
+    border: 1px solid rgba(120,199,82,0.2);
+    border-radius: var(--radius-md);
+    background: var(--wht);
+  }
+  .v-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--gl-10); border: 1px solid var(--gl-40);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--gd); flex-shrink: 0;
+  }
+  .v-title { font-size: 14px; font-weight: 500; color: var(--blk); margin-bottom: 4px; }
+  .v-desc { font-size: 13px; color: #777; line-height: 1.5; }
+
+  /* TIMELINE */
+  .timeline { margin-top: 64px; }
+  .tl-header { font-size: 10px; font-weight: 500; letter-spacing: 0.14em; color: var(--gl); margin-bottom: 32px; }
+  .tl-item { display: flex; gap: 20px; margin-bottom: 0; }
+  .tl-spine { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--gl); flex-shrink: 0; margin-top: 4px; }
+  .tl-dot-dim { background: #ccc; }
+  .tl-line { width: 2px; background: rgba(120,199,82,0.2); flex: 1; min-height: 32px; margin: 4px 0; }
+  .tl-content { padding-bottom: 32px; }
+  .tl-year { font-size: 11px; font-weight: 500; color: var(--gl); margin-bottom: 4px; letter-spacing: 0.08em; }
+  .tl-year-dim { color: #aaa; }
+  .tl-title { font-size: 16px; font-weight: 500; color: var(--blk); margin-bottom: 6px; }
+  .tl-desc { font-size: 13px; color: #777; line-height: 1.5; }
+
+  /* ========================================
+     SOCIAL PROOF
+  ======================================== */
+  #social-proof { background: var(--blk); }
+  #social-proof .sp-inner { max-width: 1280px; margin: 0 auto; }
+  #social-proof .sp-header { text-align: center; margin-bottom: 48px; }
+  #social-proof .sp-header .h-section { color: var(--wht); }
+  .review-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .review-card {
+    background: rgba(120,199,82,0.06);
+    border: 1px solid rgba(120,199,82,0.2);
+    border-radius: var(--radius-md); padding: 28px;
+  }
+  .review-stars { color: var(--gl); font-size: 14px; margin-bottom: 12px; }
+  .review-text { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--gd); border: 1.5px solid var(--gl);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; color: var(--gl);
+  }
+  .reviewer-name { font-size: 13px; font-weight: 500; color: var(--wht); }
+  .reviewer-loc { font-size: 11px; color: rgba(120,199,82,0.6); }
+
+  /* ========================================
+     CONTACT
+  ======================================== */
+  #contact { background: #F7F9F7; }
+  #contact .ct-inner { max-width: 1280px; margin: 0 auto; }
+  #contact .ct-header { margin-bottom: 48px; }
+  #contact .ct-body { display: flex; gap: 40px; align-items: flex-start; }
+  #contact .ct-form { flex: 1.4; }
+  #contact .ct-sidebar { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size: 12px; font-weight: 500; color: #555; margin-bottom: 6px; display: block; }
+  .form-input {
+    width: 100%; padding: 13px 16px;
+    border: 1.5px solid rgba(38,81,44,0.2); border-radius: 8px;
+    font-size: 14px; font-family: var(--font-body);
+    background: var(--wht); color: #999;
+  }
+  .form-input-tall { min-height: 100px; resize: vertical; }
+  .form-row { display: flex; gap: 16px; }
+  .contact-info-card {
+    background: var(--wht);
+    border: 1px solid rgba(120,199,82,0.25);
+    border-radius: var(--radius-md); padding: 28px;
+  }
+  .ct-item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(120,199,82,0.12); }
+  .ct-item:last-child { border-bottom: none; }
+  .ct-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--gl-10); border: 1px solid var(--gl-40);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--gd); flex-shrink: 0;
+  }
+  .ct-label { font-size: 12px; font-weight: 500; color: var(--blk); margin-bottom: 3px; }
+  .ct-value { font-size: 13px; color: #666; line-height: 1.5; }
+  .ct-value-green { color: var(--gd); font-weight: 500; }
+  .qr-card {
+    background: var(--gd); border-radius: var(--radius-md); padding: 28px; text-align: center;
+  }
+  .qr-block {
+    width: 80px; height: 80px; margin: 0 auto 16px;
+    border: 2px solid var(--gl); border-radius: 10px;
+    background: rgba(120,199,82,0.1);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6px; padding: 10px;
+  }
+  .qr-sq { background: var(--gl); border-radius: 3px; }
+  .qr-label { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; color: var(--gl); margin-bottom: 8px; }
+  .qr-desc { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.5; margin-bottom: 16px; }
+
+  /* ========================================
+     FINAL CTA BAND
+  ======================================== */
+  #cta-band { background: var(--gd); text-align: center; }
+  #cta-band .ctab-inner { max-width: 640px; margin: 0 auto; }
+  #cta-band .h-section { color: var(--wht); font-family: var(--font-display); }
+  #cta-band .ctab-desc { font-size: 16px; color: rgba(120,199,82,0.75); margin: 16px 0 36px; line-height: 1.6; }
+  #cta-band .ctab-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* ========================================
+     FOOTER
+  ======================================== */
+  #footer { background: var(--blk); padding: 48px 60px 32px; }
+  #footer .ft-inner { max-width: 1280px; margin: 0 auto; }
+  #footer .ft-top { display: flex; gap: 60px; margin-bottom: 48px; }
+  #footer .ft-brand { flex: 1.5; }
+  #footer .ft-brand-name { font-size: 16px; font-weight: 500; color: var(--wht); margin-bottom: 6px; }
+  #footer .ft-brand-tag { font-size: 11px; color: var(--gl); letter-spacing: 0.1em; margin-bottom: 16px; }
+  #footer .ft-brand-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+  #footer .ft-col { flex: 1; }
+  #footer .ft-col-title { font-size: 12px; font-weight: 500; color: var(--gl); letter-spacing: 0.1em; margin-bottom: 16px; }
+  #footer .ft-link { display: block; font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 10px; text-decoration: none; }
+  #footer .ft-divider { border: none; border-top: 1px solid rgba(120,199,82,0.1); margin-bottom: 24px; }
+  #footer .ft-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  #footer .ft-copy { font-size: 12px; color: rgba(255,255,255,0.3); }
+  #footer .ft-socials { display: flex; gap: 10px; }
+  #footer .ft-social {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--gd); border: 1px solid rgba(120,199,82,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; color: var(--gl);
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header id="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">
+        <div class="logo-inner"></div>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">BFM Naturals</span>
+        <span class="logo-tag">POWERED BY NATURE</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#product-gallery">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#product-gallery" class="btn-outline" style="color:#78C752;border-color:#78C75250">HaveNutri</a>
+      <a href="#product-gallery" class="btn-primary">Shop Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Powered by Nature · Est. 2025 · Burhanpur, M.P.</span>
+      </div>
+      <h1 class="h-display">Nature's purest<br>goodness,<br>concentrated for you.</h1>
+      <p style="font-size:18px;color:rgba(120,199,82,0.75);line-height:1.7;max-width:480px">
+        Minimally processed superfood powders that fit every lifestyle — from Central India's heartland to your daily nutrition ritual.
+      </p>
+      <div class="hero-pills">
+        <span class="hero-pill">Longer shelf life</span>
+        <span class="hero-pill">Fits busy lifestyles</span>
+        <span class="hero-pill">Zero additives</span>
+        <span class="hero-pill">Concentrated nutrition</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#product-gallery" class="btn-primary" style="font-size:15px;padding:16px 32px">Explore Products</a>
+        <a href="#contact" class="btn-secondary" style="font-size:15px;padding:15px 32px">Scan Free Sample</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="product-visual">
+        <div class="pack-icon">
+          <div class="pack-circle"></div>
+          <div class="pack-label">HaveNutri<br>Banana Powder</div>
+          <div class="pack-tag">50 GM · Sample</div>
+        </div>
+        <span class="badge badge-gd">Free Sample</span>
+        <p style="font-size:11px;color:rgba(120,199,82,0.5);text-align:center">Scan QR on pack to taste free</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST BAR ===================== -->
+<div id="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-dot"></div>
+      <div><div class="trust-text">100% Natural</div><div class="trust-sub">No fillers, no additives</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-dot"></div>
+      <div><div class="trust-text">Zero Additives</div><div class="trust-sub">Pure ingredients only</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-dot"></div>
+      <div><div class="trust-text">Free 50g Sample</div><div class="trust-sub">Scan QR on every pack</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-dot"></div>
+      <div><div class="trust-text">FSSAI Certified</div><div class="trust-sub">Verified quality</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-dot"></div>
+      <div><div class="trust-text">India Made</div><div class="trust-sub">Burhanpur, M.P.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PROBLEM / SOLUTION ===================== -->
+<section id="problem-solution" class="section">
+  <div class="ps-inner">
+    <div class="ps-header">
+      <span class="label">Why it matters</span>
+      <h2 class="h-section">Fresh nutrition is hard to maintain.</h2>
+      <p class="body-lg">We built HaveNutri because busy lives shouldn't mean sacrificing real nutrition.</p>
+    </div>
+    <div class="ps-grid">
+      <div class="ps-card problem-card">
+        <span class="ps-label-problem">The problem</span>
+        <h3 class="h-card" style="color:#A32D2D">Fresh fruits spoil. Routines break.</h3>
+        <p class="body-sm" style="margin-bottom:24px">Daily fresh fruit nutrition gets skipped — expensive to maintain, impossible to travel with, and wasteful when life gets busy.</p>
+        <div class="ps-icon-row"><div class="ps-icon ps-icon-problem">✕</div><div><div style="font-size:14px;font-weight:500;color:#A32D2D;margin-bottom:3px">Short shelf life</div><div class="body-sm">Spoils within days, wasting money</div></div></div>
+        <div class="ps-icon-row"><div class="ps-icon ps-icon-problem">✕</div><div><div style="font-size:14px;font-weight:500;color:#A32D2D;margin-bottom:3px">Inconsistent intake</div><div class="body-sm">Nutrition skipped when life is busy</div></div></div>
+        <div class="ps-icon-row" style="margin-bottom:0"><div class="ps-icon ps-icon-problem">✕</div><div><div style="font-size:14px;font-weight:500;color:#A32D2D;margin-bottom:3px">Time-consuming</div><div class="body-sm">Daily prep is impractical for most</div></div></div>
+      </div>
+      <div class="ps-card solution-card">
+        <span class="ps-label-solution">The BFM Naturals way</span>
+        <h3 class="h-card" style="color:#26512C">Concentrated goodness, zero compromise.</h3>
+        <p class="body-sm" style="margin-bottom:24px">Pure superfood powders lock in nutrients, last longer, and dissolve instantly into any meal or drink — wherever you are.</p>
+        <div class="ps-icon-row"><div class="ps-icon ps-icon-solution">✓</div><div><div style="font-size:14px;font-weight:500;color:#26512C;margin-bottom:3px">Longer shelf life</div><div class="body-sm">Store for months without spoilage</div></div></div>
+        <div class="ps-icon-row"><div class="ps-icon ps-icon-solution">✓</div><div><div style="font-size:14px;font-weight:500;color:#26512C;margin-bottom:3px">Fits busy lifestyles</div><div class="body-sm">Mix in 30 seconds into any drink</div></div></div>
+        <div class="ps-icon-row" style="margin-bottom:0"><div class="ps-icon ps-icon-solution">✓</div><div><div style="font-size:14px;font-weight:500;color:#26512C;margin-bottom:3px">Concentrated nutrition</div><div class="body-sm">Full banana nutrition in every spoon</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRODUCT GALLERY ===================== -->
+<section id="product-gallery" class="section" style="padding-top:72px">
+  <div class="pg-inner">
+    <div class="pg-header">
+      <div>
+        <span class="label">HaveNutri by BFM Naturals</span>
+        <h2 class="h-section" style="margin-bottom:0">Pure Superfood Powders</h2>
+      </div>
+      <a href="#contact" class="btn-outline">View All Products</a>
+    </div>
+    <div class="filter-chips">
+      <button class="chip chip-active">All Products</button>
+      <button class="chip">Fruit Powders</button>
+      <button class="chip">Herbal Blends</button>
+      <button class="chip">Grain Powders</button>
+      <button class="chip">Coming Soon</button>
+    </div>
+
+    <!-- FEATURED -->
+    <div id="featured-product">
+      <div class="fp-badge">
+        <span class="fp-badge-text">FEATURED · SAMPLE PRODUCT · BANANA POWDER</span>
+        <span class="badge badge-gl" style="margin-left:auto">50 GM Available</span>
+      </div>
+      <div class="fp-body">
+        <div class="fp-visuals">
+          <div class="fp-main-img">
+            <div class="fp-pack">
+              <div class="fp-pack-circle"></div>
+              <div class="fp-pack-label">HaveNutri<br>Banana Powder</div>
+            </div>
+            <span class="badge badge-gd">Sample Product</span>
+          </div>
+          <div class="fp-thumbs">
+            <div class="fp-thumb">Front</div>
+            <div class="fp-thumb">Back</div>
+            <div class="fp-thumb">QR</div>
+          </div>
+        </div>
+        <div class="fp-info">
+          <div>
+            <span class="label">Fruit powder · 100% natural</span>
+            <h2 class="h-section" style="margin-bottom:8px">Banana Powder</h2>
+            <p class="body-lg">Pure, concentrated banana nutrition — perfect for smoothies, baby food, baking, and daily nutrition. Mix in 30 seconds, taste the difference.</p>
+          </div>
+          <div class="fp-tags">
+            <span class="fp-tag">Longer Shelf Life</span>
+            <span class="fp-tag">Fits Busy Lifestyles</span>
+            <span class="fp-tag">Concentrated Banana Nutrition</span>
+            <span class="fp-tag">Zero Additives</span>
+          </div>
+          <div class="nutrition-panel">
+            <div class="np-header">
+              <span>Nutritional Value</span>
+              <span style="font-weight:400;color:rgba(120,199,82,0.6)">per 50g serving</span>
+            </div>
+            <div class="np-row"><span class="np-label">Calories</span><span class="np-val">89</span></div>
+            <div class="np-row"><span class="np-label">Total Carbohydrate</span><span class="np-val">23g · 7% DV</span></div>
+            <div class="np-row"><span class="np-label">Potassium</span><span class="np-val">358mg · 10% DV</span></div>
+            <div class="np-row"><span class="np-label">Dietary Fibre</span><span class="np-val">2.6g · 10% DV</span></div>
+            <div class="np-row"><span class="np-label">Sugar</span><span class="np-val">12g</span></div>
+            <div class="np-row"><span class="np-label">Protein</span><span class="np-val">1.1g</span></div>
+            <div class="np-row"><span class="np-label">Total Fat</span><span class="np-val">0.3g · 0% DV</span></div>
+            <div class="np-row"><span class="np-label">Vitamin D</span><span class="np-val">0% · 20% DV</span></div>
+          </div>
+          <div class="fp-cta-row">
+            <a href="#contact" class="btn-primary" style="flex:1;justify-content:center;font-size:14px">Claim Free Sample</a>
+            <a href="#contact" class="btn-dark" style="flex:1;justify-content:center;font-size:14px">Order Now</a>
+          </div>
+          <div class="fp-meta">Marketed &amp; packed by <span>BFM Naturals</span> · Chowk Bazar, Burhanpur – 450331, M.P., India</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="product-grid">
+      <div class="pc">
+        <div class="pc-img pc-img-dark">
+          <div class="pc-icon-block"><div class="pc-icon-circle"></div></div>
+          <span class="badge badge-gd">50 GM</span>
+        </div>
+        <div class="pc-body">
+          <span class="pc-cat">Fruit · Available now</span>
+          <div class="pc-name">Banana Powder</div>
+          <div class="pc-desc">89 cal · 358mg K · 23g carbs per 50g</div>
+          <a href="#contact" class="btn-primary pc-action" style="justify-content:center;font-size:13px">Get Free Sample</a>
+        </div>
+      </div>
+      <div class="pc pc-coming">
+        <div class="pc-img">
+          <div class="pc-icon-coming">?</div>
+          <span class="badge badge-gl">Coming Soon</span>
+        </div>
+        <div class="pc-body">
+          <span class="pc-cat pc-cat-coming">Fruit · Coming soon</span>
+          <div class="pc-name">Mango Powder</div>
+          <div class="pc-desc">Launching soon — register for early access</div>
+          <a href="#contact" class="btn-outline pc-action" style="justify-content:center;font-size:13px">Notify Me</a>
+        </div>
+      </div>
+      <div class="pc pc-coming">
+        <div class="pc-img">
+          <div class="pc-icon-coming">?</div>
+          <span class="badge badge-gl">Coming Soon</span>
+        </div>
+        <div class="pc-body">
+          <span class="pc-cat pc-cat-coming">Herbal · Coming soon</span>
+          <div class="pc-name">Amla Powder</div>
+          <div class="pc-desc">Vitamin C rich superfood — coming soon</div>
+          <a href="#contact" class="btn-outline pc-action" style="justify-content:center;font-size:13px">Notify Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW TO USE ===================== -->
+<section id="how-to-use" class="section">
+  <div class="htu-inner">
+    <div class="htu-header">
+      <span class="label" style="color:rgba(120,199,82,0.6)">Simple to use</span>
+      <h2 class="h-section" style="color:#fff">Four ways to enjoy it</h2>
+      <p class="body-lg" style="color:rgba(120,199,82,0.65)">One powder. Endless ways to nourish.</p>
+    </div>
+    <div class="htu-grid">
+      <div class="htu-card">
+        <div class="htu-num">1</div>
+        <div class="htu-title">Add to smoothie</div>
+        <div class="htu-desc">1–2 tsp in any drink for instant banana flavour and nutrition</div>
+      </div>
+      <div class="htu-card">
+        <div class="htu-num">2</div>
+        <div class="htu-title">Stir into oats</div>
+        <div class="htu-desc">Natural sweetener — replaces sugar in your morning bowl</div>
+      </div>
+      <div class="htu-card">
+        <div class="htu-num">3</div>
+        <div class="htu-title">Bake with it</div>
+        <div class="htu-desc">Adds banana flavour and nutrition to cakes, muffins, and cookies</div>
+      </div>
+      <div class="htu-card">
+        <div class="htu-num">4</div>
+        <div class="htu-title">Baby food mix</div>
+        <div class="htu-desc">Gentle, pure, and naturally sweet — perfect for infant nutrition</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT US ===================== -->
+<section id="about" class="section">
+  <div class="about-inner">
+    <div class="about-hero">
+      <div class="about-visual">
+        <div class="logo-large">
+          <div class="logo-large-inner"><div class="logo-stem"></div></div>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat"><div class="stat-num">2025</div><div class="stat-label">Founded</div></div>
+          <div class="about-stat"><div class="stat-num">2</div><div class="stat-label">Brands</div></div>
+          <div class="about-stat"><div class="stat-num">M.P.</div><div class="stat-label">India</div></div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="label">Our story</span>
+        <h2 class="h-section">Powered by Nature.<br>Built on Trust.</h2>
+        <p class="body-lg" style="margin-bottom:20px">We are a Burhanpur-based natural foods company with a simple belief: wholesome nutrition should be honest, accessible, and pure. No shortcuts. No fillers. Just nature.</p>
+        <p class="body-lg">The BFM Naturals leaf-shaped monogram — where B, F, and M merge in an organic leaf form — stands for that commitment. Deep green for trust. Light green for vitality. Together, they represent who we are.</p>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#555">
+            <div style="width:12px;height:12px;border-radius:3px;background:#78C752;flex-shrink:0"></div>#78C752 Fresh growth
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#555">
+            <div style="width:12px;height:12px;border-radius:3px;background:#26512C;flex-shrink:0"></div>#26512C Deep trust
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#555">
+            <div style="width:12px;height:12px;border-radius:3px;background:#121412;border:1px solid #ddd;flex-shrink:0"></div>#121412 Authority
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DUAL BRAND -->
+    <div class="dual-brand">
+      <div class="brand-card brand-card-bfm">
+        <div class="brand-logo-row">
+          <div class="brand-icon brand-icon-bfm">B</div>
+          <div><div class="brand-name-bfm">BFM Naturals</div><div class="brand-role-bfm">The parent brand · manufacturer &amp; quality</div></div>
+        </div>
+        <p style="font-size:14px;color:rgba(120,199,82,0.75);line-height:1.65">The trusted manufacturing and quality entity behind every product. The leaf B·F·M monogram symbolises purity, nature, and commitment.</p>
+        <div style="margin-top:16px;font-size:12px;color:rgba(120,199,82,0.5)">Fonts: Nivea Regular · Poppins Light</div>
+      </div>
+      <div class="brand-card brand-card-hn">
+        <div class="brand-logo-row">
+          <div class="brand-icon brand-icon-hn">HN</div>
+          <div><div class="brand-name-hn">HaveNutri</div><div class="brand-role-hn" style="color:#78C752">The consumer brand · products &amp; experience</div></div>
+        </div>
+        <p style="font-size:14px;color:#555;line-height:1.65">The bold, health-forward consumer face. The mortar and pestle icon pays homage to traditional herbal preparation and wholesome nutrition.</p>
+        <div style="margin-top:16px;font-size:12px;color:#999">Fonts: GC Arturm Demo · Brand Yellow #E5BE1A</div>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <span class="label">What we stand for</span>
+    <div class="values-grid">
+      <div class="value-item"><div class="v-icon">N</div><div><div class="v-title">Natural ingredients</div><div class="v-desc">Minimally processed, maximum nutrition from real plants and fruits — no fillers.</div></div></div>
+      <div class="value-item"><div class="v-icon">S</div><div><div class="v-title">Science-backed</div><div class="v-desc">Nutritional data verified per batch. Every product traceable to its source.</div></div></div>
+      <div class="value-item"><div class="v-icon">F</div><div><div class="v-title">Farmer partnership</div><div class="v-desc">Sourced directly from local farmers in Central India, supporting agriculture.</div></div></div>
+      <div class="value-item"><div class="v-icon">Z</div><div><div class="v-title">Zero waste vision</div><div class="v-desc">Powder form eliminates spoilage — better for the planet and your budget.</div></div></div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+      <div class="tl-header">OUR JOURNEY</div>
+      <div class="tl-item">
+        <div class="tl-spine"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-content"><div class="tl-year">2025 · Founding</div><div class="tl-title">BFM Naturals is born</div><div class="tl-desc">Started in Burhanpur with a mission: make wholesome, plant-based nutrition accessible, affordable, and honest for every Indian household.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-spine"><div class="tl-dot" style="background:#26512C"></div><div class="tl-line" style="background:rgba(38,81,44,0.2)"></div></div>
+        <div class="tl-content"><div class="tl-year" style="color:#26512C">2025 · First product</div><div class="tl-title">HaveNutri Banana Powder launches</div><div class="tl-desc">First in a planned range of superfood powders — pure, concentrated banana nutrition. Free 50g sample with every pack sold.</div></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-spine"><div class="tl-dot tl-dot-dim"></div></div>
+        <div class="tl-content"><div class="tl-year tl-year-dim">Next · Expanding</div><div class="tl-title" style="color:#aaa">More superfoods coming soon</div><div class="tl-desc">Mango, Amla, Moringa and more — each rooted in traditional Indian nutrition science and the BFM quality promise.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOCIAL PROOF ===================== -->
+<section id="social-proof" class="section">
+  <div class="sp-inner">
+    <div class="sp-header">
+      <span class="label" style="color:rgba(120,199,82,0.6)">Trusted by health enthusiasts</span>
+      <h2 class="h-section" style="color:#fff">What people are saying</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Dissolved perfectly in my morning oats. Pure banana taste, no sugar needed. I've been using it daily for two months now."</div>
+        <div class="reviewer"><div class="reviewer-avatar">PM</div><div><div class="reviewer-name">Priya M.</div><div class="reviewer-loc">Mumbai, Maharashtra</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The free sample QR code was a brilliant idea — I scanned it, tasted the product, and ordered a full pack the same day."</div>
+        <div class="reviewer"><div class="reviewer-avatar">RS</div><div><div class="reviewer-name">Rahul S.</div><div class="reviewer-loc">Bhopal, M.P.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="section">
+  <div class="ct-inner">
+    <div class="ct-header">
+      <span class="label">Get in touch</span>
+      <h2 class="h-section">We're here to help.</h2>
+      <p class="body-lg" style="max-width:480px">Wholesale inquiries, bulk orders, or just want to taste it first? Our team in Burhanpur responds within 24 hours, Mon–Sat.</p>
+    </div>
+    <div class="ct-body">
+      <div class="ct-form">
+        <div class="form-row">
+          <div class="form-group" style="flex:1"><label class="form-label">Your name</label><input class="form-input" type="text" placeholder="e.g. Priya Sharma" readonly></div>
+          <div class="form-group" style="flex:1"><label class="form-label">Phone</label><input class="form-input" type="text" placeholder="+91 XXXXX XXXXX" readonly></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email address</label><input class="form-input" type="email" placeholder="e.g. priya@email.com" readonly></div>
+        <div class="form-group"><label class="form-label">I'm interested in</label><input class="form-input" type="text" placeholder="Free Sample · Wholesale · Bulk Order · General Query" readonly></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-input form-input-tall" placeholder="Tell us how we can help..." readonly></textarea></div>
+        <a href="mailto:info@bfmnaturals.com" class="btn-dark" style="width:100%;justify-content:center;font-size:15px;padding:16px">Send Message</a>
+        <p style="font-size:12px;color:#aaa;text-align:center;margin-top:12px">Response within 24 hours · Mon–Sat, 10:30 AM – 7:00 PM IST</p>
+      </div>
+      <div class="ct-sidebar">
+        <div class="contact-info-card">
+          <h3 class="h-card" style="margin-bottom:12px">Direct contacts</h3>
+          <div class="ct-item"><div class="ct-icon">M</div><div><div class="ct-label">Address</div><div class="ct-value">Chowk Bazar, Burhanpur – 450331<br>Madhya Pradesh, India</div></div></div>
+          <div class="ct-item"><div class="ct-icon">P</div><div><div class="ct-label">Phone</div><div class="ct-value">+91 88399 05621<br>+92 887 1076032</div></div></div>
+          <div class="ct-item"><div class="ct-icon">E</div><div><div class="ct-label">Email</div><div class="ct-value ct-value-green">info@bfmnaturals.com</div></div></div>
+          <div class="ct-item"><div class="ct-icon">T</div><div><div class="ct-label">Support hours</div><div class="ct-value">Mon–Sat · 10:30 AM – 7:00 PM IST</div></div></div>
+        </div>
+        <div class="qr-card">
+          <div class="qr-label">FREE SAMPLE</div>
+          <div class="qr-block">
+            <div class="qr-sq"></div><div class="qr-sq"></div>
+            <div class="qr-sq"></div><div class="qr-sq"></div>
+          </div>
+          <div class="qr-desc">Scan the QR code on any HaveNutri pack to claim your free 50g Banana Powder sample.</div>
+          <a href="mailto:info@bfmnaturals.com" class="btn-primary" style="width:100%;justify-content:center;font-size:14px">Scan &amp; Taste Free</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA BAND ===================== -->
+<section id="cta-band" class="section">
+  <div class="ctab-inner">
+    <span class="label" style="color:rgba(120,199,82,0.6)">Limited sample offer</span>
+    <h2 class="h-section" style="color:#fff;font-family:var(--font-display)">Scan. Taste. Love it.</h2>
+    <p class="ctab-desc">Get your free 50g Banana Powder sample — scan the QR on any pack, or reach out directly. No commitment, just pure nutrition.</p>
+    <div class="ctab-btns">
+      <a href="#contact" class="btn-primary" style="font-size:15px;padding:16px 36px">Claim Free Sample</a>
+      <a href="#about" class="btn-secondary" style="font-size:15px;padding:15px 36px">Learn Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="footer">
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-brand-name">BFM Naturals</div>
+        <div class="ft-brand-tag">POWERED BY NATURE</div>
+        <div class="ft-brand-desc">A Burhanpur-based natural foods company committed to making wholesome, plant-based nutrition accessible to every Indian household. No shortcuts. Just nature.</div>
+      </div>
+      <div class="ft-col">
+        <div class="ft-col-title">PRODUCTS</div>
+        <a href="#product-gallery" class="ft-link">Banana Powder</a>
+        <a href="#product-gallery" class="ft-link">Coming Soon</a>
+        <a href="#contact" class="ft-link">Free Sample</a>
+      </div>
+      <div class="ft-col">
+        <div class="ft-col-title">COMPANY</div>
+        <a href="#about" class="ft-link">About Us</a>
+        <a href="#about" class="ft-link">Brand Story</a>
+        <a href="#contact" class="ft-link">Contact</a>
+      </div>
+      <div class="ft-col">
+        <div class="ft-col-title">CONTACT</div>
+        <a href="mailto:info@bfmnaturals.com" class="ft-link">info@bfmnaturals.com</a>
+        <a href="tel:+918839905621" class="ft-link">+91 88399 05621</a>
+        <a href="#contact" class="ft-link">Burhanpur, M.P.</a>
+      </div>
+    </div>
+    <hr class="ft-divider">
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2025 BFM Naturals · All rights reserved · Burhanpur, Madhya Pradesh, India</div>
+      <div class="ft-socials">
+        <a href="#" class="ft-social">in</a>
+        <a href="#" class="ft-social">ig</a>
+        <a href="#" class="ft-social">wa</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
